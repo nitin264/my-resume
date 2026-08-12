@@ -41,7 +41,7 @@ export default function About() {
             {/* Stats — floating below heading */}
             <motion.div variants={item} className="flex gap-6 mt-10 mb-12">
               {[
-                { value: '3+', label: (
+                { value: '4+', label: (
                     <>
                       Years of 
                       <br />
@@ -49,7 +49,7 @@ export default function About() {
                     </>
                   ) },
                 { value: '15+', label: 'Mentored' },
-                { value: '2', label: 'Real-World Enterprise Projects' },
+                //{ value: '2', label: 'Real-World Enterprise Projects' },
               ].map((s, idx) => (
                 <div key={idx}>
                   <div className="text-3xl font-black gradient-text">{s.value}</div>
