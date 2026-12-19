@@ -304,10 +304,10 @@ a {
   margin: 1.6rem 0 1.5rem;
   max-width: 17ch;
   text-wrap: balance;
-  background: linear-gradient(180deg, #ffffff 35%, #a8e3d2 120%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffffff;
+}
+.hero__statement .word:nth-last-child(-n + 2) {
+  color: #a8e3d2;
 }
 .hero__intro {
   color: rgba(230, 238, 236, 0.75);
