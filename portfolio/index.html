@@ -4,16 +4,33 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nitin | Python Developer</title>
-    <!-- Prevent theme flicker: read preference before first paint -->
+    <title>Sai Nitin Bogavarapu, Backend Software Engineer</title>
+    <meta
+      name="description"
+      content="Backend software engineer in Hyderabad building insurance policy and claims systems with Python, Oracle PL/SQL and OneShield."
+    />
+    <meta property="og:title" content="Sai Nitin Bogavarapu, Backend Software Engineer" />
+    <meta
+      property="og:description"
+      content="Four years building insurance policy and claims systems with Python, Oracle PL/SQL and OneShield."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Apply the saved or system theme before first paint, so there is no flash -->
     <script>
       (function () {
+        var theme = 'light';
         try {
           var stored = localStorage.getItem('portfolio-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored || (prefersDark ? 'dark' : 'light');
-          if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
         } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
   </head>
