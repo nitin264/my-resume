@@ -99,16 +99,79 @@ export const projects = [
 ];
 
 export const skills = [
-  { group: 'Languages', items: ['Python', 'SQL', 'PL/SQL', 'JavaScript'] },
-  { group: 'Backend', items: ['FastAPI', 'Flask', 'REST API design', 'Service-layer architecture'] },
-  { group: 'Data', items: ['Oracle', 'PostgreSQL', 'SQLAlchemy', 'Pandas'] },
-  { group: 'Insurance platforms', items: ['OneShield Dragon Designer (V6, V7)'] },
-  { group: 'Delivery', items: ['Git', 'Docker', 'Azure DevOps', 'Bitbucket', 'Bamboo', 'Jira', 'Agile Scrum and Kanban'] },
+  {
+    group: 'Languages',
+    icon: 'code',
+    blurb: 'Day-to-day languages at work and on side projects.',
+    items: [
+      { name: 'Python', icon: 'python' },
+      { name: 'SQL', icon: 'database' },
+      { name: 'PL/SQL', icon: 'database' },
+      { name: 'JavaScript', icon: 'javascript' },
+    ],
+  },
+  {
+    group: 'Backend',
+    icon: 'server',
+    blurb: 'APIs and services built in clear layers.',
+    items: [
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'Flask', icon: 'flask' },
+      { name: 'REST API design', icon: 'server' },
+      { name: 'Service-layer architecture', icon: 'server' },
+    ],
+  },
+  {
+    group: 'Data',
+    icon: 'database',
+    blurb: 'Relational databases, queries and data processing.',
+    items: [
+      { name: 'Oracle', icon: 'database' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'SQLAlchemy', icon: 'sqlalchemy' },
+      { name: 'Pandas', icon: 'pandas' },
+    ],
+  },
+  {
+    group: 'Insurance platform',
+    icon: 'shield',
+    blurb: 'Policy configuration for global insurers.',
+    items: [
+      { name: 'OneShield Dragon Designer V6', icon: 'shield' },
+      { name: 'OneShield Dragon Designer V7', icon: 'shield' },
+    ],
+  },
+  {
+    group: 'Delivery',
+    icon: 'tools',
+    blurb: 'Shipping changes safely through every environment.',
+    items: [
+      { name: 'Git', icon: 'git' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Azure DevOps', icon: 'azure' },
+      { name: 'Bitbucket', icon: 'bitbucket' },
+      { name: 'Bamboo', icon: 'bamboo' },
+      { name: 'Jira', icon: 'jira' },
+      { name: 'Agile Scrum and Kanban', icon: 'tools' },
+    ],
+  },
 ];
 
 export const education = [
-  { degree: 'Master of Computer Applications', school: 'Andhra University, Visakhapatnam', period: 'In progress' },
-  { degree: 'Bachelor of Computer Applications (CGPA 7.9)', school: 'Aditya Degree College, Visakhapatnam', period: '2019 to 2022' },
+  {
+    degree: 'Master of Computer Applications',
+    short: 'MCA',
+    school: 'Andhra University, Visakhapatnam',
+    period: 'In progress',
+    current: true,
+  },
+  {
+    degree: 'Bachelor of Computer Applications',
+    short: 'BCA',
+    school: 'Aditya Degree College, Visakhapatnam',
+    period: '2019 to 2022',
+    note: 'CGPA 7.9',
+  },
 ];
 
 export const contact = {

@@ -22,8 +22,8 @@ export default function Projects() {
                 <h3 className="project__title">{p.title}</h3>
                 <p className="project__summary">{p.summary}</p>
                 <ul className="points">
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
+                  {p.points.map((pt, j) => (
+                    <li key={pt} style={{ '--i': j }}>{pt}</li>
                   ))}
                 </ul>
                 <ul className="tags" aria-label="Built with">

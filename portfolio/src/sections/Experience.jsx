@@ -1,6 +1,7 @@
 import { experience } from '../data';
 import { withFigures } from '../lib/emphasis';
 import Reveal from '../components/Reveal';
+import Spotlight from '../components/Spotlight';
 
 export default function Experience() {
   return (
@@ -19,18 +20,18 @@ export default function Experience() {
           <ol className="roles">
             {experience.roles.map((role) => (
               <Reveal as="li" className="role" key={role.client}>
-                <div className="role__card">
+                <Spotlight className="role__card">
                   <div className="role__head">
                     <h4 className="role__client">{role.client}</h4>
                     <span className="role__period">{role.period}</span>
                   </div>
                   <p className="role__focus">{role.focus}</p>
                   <ul className="points">
-                    {role.points.map((p) => (
-                      <li key={p}>{withFigures(p)}</li>
+                    {role.points.map((p, i) => (
+                      <li key={p} style={{ '--i': i }}>{withFigures(p)}</li>
                     ))}
                   </ul>
-                </div>
+                </Spotlight>
               </Reveal>
             ))}
           </ol>

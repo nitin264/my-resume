@@ -18,7 +18,13 @@ export default function Hero() {
                 <h1 id="hero-name" className="hero__name">{hero.name}</h1>
                 <p className="hero__role">{hero.role}</p>
               </div>
-              <p className="hero__statement reveal" style={{ '--i': 1 }}>{hero.statement}</p>
+              <p className="hero__statement" aria-label={hero.statement}>
+                {hero.statement.split(' ').map((w, i) => (
+                  <span className="word" aria-hidden="true" style={{ '--w': i }} key={i}>
+                    {w}{' '}
+                  </span>
+                ))}
+              </p>
               <p className="hero__intro reveal" style={{ '--i': 2 }}>{hero.intro}</p>
               <div className="hero__actions reveal" style={{ '--i': 3 }}>
                 <a className="btn btn--bright" href={`mailto:${hero.email}`}>

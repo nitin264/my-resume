@@ -279,9 +279,9 @@ a {
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__dot {
-    animation: ping 2.4s ease-out infinite;
+    animation: beacon 2.4s ease-out infinite;
   }
-  @keyframes ping {
+  @keyframes beacon {
     0% { box-shadow: 0 0 0 0 rgba(98, 196, 169, 0.6); }
     80%, 100% { box-shadow: 0 0 0 9px rgba(98, 196, 169, 0); }
   }
@@ -861,63 +861,9 @@ a {
   }
 }
 
-/* Skills */
-.section--tint {
-  background: linear-gradient(180deg, var(--accent-wash) 0%, transparent 100%);
-}
-.skills {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-.skill-group {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 1.25rem 1.35rem 1.4rem;
-}
-.skill-group h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 0.9rem;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.chips li {
-  font-size: 0.9rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--ink-2);
-}
-.edu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-}
-.edu li {
-  display: grid;
-}
-.edu strong {
-  font-weight: 650;
-}
-.edu span,
-.edu em {
-  color: var(--ink-3);
-  font-size: 0.9rem;
-  font-style: normal;
-}
-
 /* Contact: a dark band that answers the hero */
 .contact {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -1015,9 +961,6 @@ a {
   .project--flip .project__visual {
     order: 0;
   }
-  .skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1032,9 +975,6 @@ a {
   }
 }
 @media (max-width: 560px) {
-  .skills {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .schedule__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
@@ -1055,6 +995,372 @@ a {
     grid-template-columns: auto 1fr auto;
   }
   .log__time {
+    display: none;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Extra motion
+   ───────────────────────────────────────────── */
+.nav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--band-accent), #f2c46d);
+  pointer-events: none;
+}
+
+.hero__statement .word {
+  display: inline-block;
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__statement .word {
+    animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.15s + var(--w) * 55ms);
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em) rotate(2deg);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* Bullets follow their card in, one after another */
+  .fade .points li {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(0.25s + var(--i, 0) * 80ms);
+  }
+  .fade.is-in .points li {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Results lift slightly on hover */
+  .results li {
+    transition: background-color 0.25s ease;
+  }
+  .results li:hover {
+    background: var(--accent-wash);
+  }
+}
+
+/* Pointer spotlight on cards */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, -20%),
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────────
+   Skills and education: a dark band like the hero
+   ───────────────────────────────────────────── */
+.stack {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--band);
+  color: var(--band-ink);
+  padding-block: clamp(4rem, 9vw, 6.5rem);
+  --accent: #62c4a9;
+  --accent-wash: rgba(98, 196, 169, 0.14);
+}
+.stack .section__aside {
+  color: rgba(230, 238, 236, 0.6);
+}
+.stack__intro {
+  margin-bottom: 2rem;
+}
+
+/* Moving strip of tools */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 0.9rem;
+  margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(230, 238, 236, 0.7);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.marquee__item svg {
+  color: var(--band-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track {
+    animation: slide 38s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  @keyframes slide {
+    to { transform: translateX(calc(-50% - 1.25rem)); }
+  }
+}
+
+/* Bento grid of skill groups */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+.bento__cell { grid-column: span 2; }
+.bento__cell--3 { grid-column: span 2; }
+.bento__cell--4 { grid-column: span 4; }
+
+.skill-card {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.35rem 1.35rem 1.5rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.skill-card:hover {
+  border-color: rgba(98, 196, 169, 0.45);
+  transform: translateY(-3px);
+}
+.skill-card__head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 1.1rem;
+}
+.skill-card__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(98, 196, 169, 0.28), rgba(242, 196, 109, 0.18));
+  color: #ffffff;
+}
+.skill-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+.skill-card p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(230, 238, 236, 0.6);
+  line-height: 1.45;
+}
+.stack .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stack .chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--band-ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.stack .chips li svg {
+  color: var(--band-accent);
+}
+.stack .chips li:hover {
+  background: rgba(98, 196, 169, 0.16);
+  border-color: rgba(98, 196, 169, 0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade .chips li {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.2s ease, border-color 0.2s ease;
+    transition-delay: calc(0.2s + var(--i, 0) * 60ms), calc(0.2s + var(--i, 0) * 60ms), 0s, 0s;
+  }
+  .fade.is-in .chips li {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Education timeline */
+.edu {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+.edu__title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+.edu__track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  position: relative;
+}
+.edu__track::before {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 2.6rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--band-accent), rgba(242, 196, 109, 0.6));
+  opacity: 0.35;
+  z-index: 0;
+}
+.edu-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  height: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--band) 70%, #1c3a40);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.35rem 1.4rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.edu-card:hover {
+  border-color: rgba(98, 196, 169, 0.45);
+  transform: translateY(-3px);
+}
+.edu-card__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--band-accent);
+  color: #08151b;
+  box-shadow: 0 0 0 6px rgba(98, 196, 169, 0.15);
+}
+.edu-card__body {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.edu-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+.edu-card__top strong {
+  font-weight: 700;
+}
+.edu-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(230, 238, 236, 0.75);
+}
+.edu-card__period.is-current {
+  background: rgba(98, 196, 169, 0.15);
+  color: var(--band-ink);
+}
+.edu-card__school {
+  color: rgba(230, 238, 236, 0.7);
+  font-size: 0.95rem;
+}
+.edu-card__note {
+  color: #f2c46d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.edu-card__short {
+  position: absolute;
+  right: 0.9rem;
+  bottom: -0.9rem;
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade .edu__track li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(0.2s + var(--i, 0) * 150ms);
+  }
+  .fade.is-in .edu__track li {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .bento__cell,
+  .bento__cell--3 {
+    grid-column: span 3;
+  }
+  .bento__cell--4 {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 620px) {
+  .bento__cell,
+  .bento__cell--3,
+  .bento__cell--4 {
+    grid-column: span 6;
+  }
+  .edu__track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .edu__track::before {
     display: none;
   }
 }
