@@ -118,14 +118,15 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--band) 88%, transparent);
+  color: var(--band-ink);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
 }
 .nav[data-scrolled='true'] {
-  border-bottom-color: var(--rule);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 .nav__inner {
   display: flex;
@@ -147,27 +148,27 @@ a {
   padding: 0;
 }
 .nav__links a {
-  color: var(--ink-2);
+  color: rgba(230, 238, 236, 0.7);
   text-decoration: none;
   font-size: 0.95rem;
 }
 .nav__links a:hover {
-  color: var(--ink);
+  color: #ffffff;
 }
 .theme-toggle {
   display: inline-grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--rule);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   background: transparent;
-  color: var(--ink-2);
+  color: rgba(230, 238, 236, 0.8);
   cursor: pointer;
 }
 .theme-toggle:hover {
-  color: var(--ink);
-  border-color: var(--ink-3);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 720px) {
@@ -268,6 +269,8 @@ a {
   color: var(--band-ink);
 }
 .hero__dot {
+  display: inline-block;
+  flex-shrink: 0;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -301,7 +304,7 @@ a {
   margin: 1.6rem 0 1.5rem;
   max-width: 17ch;
   text-wrap: balance;
-  background: linear-gradient(100deg, #ffffff 0%, #ffffff 55%, #a8e3d2 100%);
+  background: linear-gradient(180deg, #ffffff 35%, #a8e3d2 120%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
