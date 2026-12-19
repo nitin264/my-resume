@@ -82,6 +82,7 @@ export const projects = [
     ],
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pandas', 'React', 'TypeScript', 'Docker'],
     link: { label: 'Open the live app', href: 'https://stock-intel-app.vercel.app' },
+    visual: 'chart',
   },
   {
     title: 'Environment automation tool',
@@ -93,6 +94,7 @@ export const projects = [
       'Cut manual intervention in test and deployment workflows by 40%.',
     ],
     tech: ['Python', 'Flask', 'REST APIs'],
+    visual: 'log',
   },
 ];
 
