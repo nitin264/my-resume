@@ -1275,12 +1275,12 @@ a {
 .edu__track::before {
   content: '';
   position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
+  left: calc(50% - 0.5rem);
+  width: 1rem;
   top: 2.6rem;
   height: 2px;
   background: linear-gradient(90deg, var(--band-accent), var(--band-gold));
-  opacity: 0.35;
+  opacity: 0.6;
   z-index: 0;
 }
 .edu-card {
